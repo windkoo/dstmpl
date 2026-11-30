@@ -7,10 +7,15 @@ at — no service, no database, no npm publishing.
 
 ```
 index.json                    the index DSH fetches (generated, do not edit)
+index.html, p/                the shelf site (generated, do not edit)
 bundle/mcp-context7/          config-only MCP bundle: one row, no JavaScript
-bundle/skills-starter/        skills pack: three skills, ~20 lines of entry code
-.nojekyll                     keep Pages from running Jekyll over the JSON
+bundle/skills-starter/        skills pack: four skills, declared entirely in YAML
+bundle/preset-reviewer/       agent preset: one declaration mounting ten rows
+.nojekyll                     keep Pages from running Jekyll over the files
 ```
+
+The shelf is at <https://windkoo.github.io/dstmpl/>: the same five components the
+index lists, with a page per component that renders every shipped file.
 
 ## Use it
 
@@ -26,6 +31,19 @@ bundle/skills-starter/        skills pack: three skills, ~20 lines of entry code
 
 The index is third-party content: DSH checks the file's format, not the claims inside it.
 Read a component before you install it.
+
+## How the shelf is ordered
+
+DSH's Discover shows an index's array order as its default order, so `index.json`
+and the site are sorted by the same rule at generation time:
+
+1. an editorial pin (`dsh.tpl.order` in a bundle's `package.json`), lowest first;
+2. the shelf score: no runtime code, a detail document, a Chinese locale, an icon,
+   curated here, first-party — in that order of weight;
+3. the package name, so the result is deterministic.
+
+There is no install count to rank by: the index is static, so popularity is not a
+signal we have. A bundle's page lists the reasons it scored what it did.
 
 ## How a bundle is pinned
 
