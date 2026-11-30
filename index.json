@@ -200,12 +200,12 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
-          "publishTimestamp": 1796031517,
+          "version": "0.1.1",
+          "publishTimestamp": 1796033992,
           "source": {
             "type": "git",
             "url": "https://github.com/windkoo/dstmpl",
-            "commit": "e071a0b4dcc573c1e513560c06a959e627a52469",
+            "commit": "9908991f8bcc3c209de1ce4fb8fc138b82ee81aa",
             "path": "bundle/preset-reviewer"
           }
         }
