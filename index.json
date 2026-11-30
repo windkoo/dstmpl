@@ -117,6 +117,50 @@
           }
         }
       ]
+    },
+    {
+      "name": "@ai-tpl/dsh-mcp-context7",
+      "title": {
+        "en": "Context7 documentation MCP",
+        "zh": "Context7 文档 MCP"
+      },
+      "description": {
+        "en": "Connects the Context7 MCP server so the agent can look up up-to-date library documentation.",
+        "zh": "接入 Context7 MCP 服务，让 Agent 查询最新的库文档。"
+      },
+      "icon": "bundle/mcp-context7/icon.svg",
+      "author": "ai-tpl",
+      "repository": {
+        "url": "https://github.com/windkoo/dstmpl",
+        "directory": "bundle/mcp-context7"
+      },
+      "metadata": {
+        "category": "mcp",
+        "keywords": [
+          "dsh",
+          "dsh-bundle",
+          "mcp",
+          "context7"
+        ],
+        "labels": [
+          "curated"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.1.0",
+          "publishTimestamp": 1796015743,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/windkoo/dstmpl",
+            "commit": "6837251c660072a25df63aa8d773ce6303f8a7f0",
+            "path": "bundle/mcp-context7"
+          },
+          "engines": {
+            "dsh": ">=0.2.0"
+          }
+        }
+      ]
     }
   ]
 }
