@@ -22,6 +22,12 @@
           "zh": "技能包"
         }
       },
+      "preset": {
+        "title": {
+          "en": "Agent presets",
+          "zh": "Agent 预设"
+        }
+      },
       "other": {
         "title": {
           "en": "Other",
@@ -166,14 +172,54 @@
       ]
     },
     {
+      "name": "@ai-tpl/preset-reviewer",
+      "title": {
+        "en": "Reviewer preset",
+        "zh": "评审 Agent 预设"
+      },
+      "description": {
+        "en": "A review-only agent preset: read-only file tools, search, skills and a to-do list.",
+        "zh": "只读评审预设：只读文件工具、检索、技能与待办清单。"
+      },
+      "icon": "bundle/preset-reviewer/icon.svg",
+      "author": "ai-tpl",
+      "repository": {
+        "url": "https://github.com/windkoo/dstmpl",
+        "directory": "bundle/preset-reviewer"
+      },
+      "metadata": {
+        "category": "preset",
+        "keywords": [
+          "dsh",
+          "dsh-bundle",
+          "preset"
+        ],
+        "labels": [
+          "curated"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796031517,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/windkoo/dstmpl",
+            "commit": "e071a0b4dcc573c1e513560c06a959e627a52469",
+            "path": "bundle/preset-reviewer"
+          }
+        }
+      ]
+    },
+    {
       "name": "@ai-tpl/skills-starter",
       "title": {
         "en": "Starter skills pack",
         "zh": "入门技能包"
       },
       "description": {
-        "en": "Three starter skills — a read-only SQL guard, an API error contract, and a changelog writer — delivered as one bundle.",
-        "zh": "一次交付三个入门技能：只读 SQL 守卫、API 错误契约、变更日志撰写。"
+        "en": "Four starter skills — a read-only SQL guard, an API error contract, a changelog writer, and an assumption log — delivered as one bundle.",
+        "zh": "一次交付四个入门技能：只读 SQL 守卫、API 错误契约、变更日志撰写、假设清单。"
       },
       "icon": "bundle/skills-starter/icon.svg",
       "author": "ai-tpl",
@@ -194,12 +240,12 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
-          "publishTimestamp": 1796021441,
+          "version": "0.1.1",
+          "publishTimestamp": 1796031517,
           "source": {
             "type": "git",
             "url": "https://github.com/windkoo/dstmpl",
-            "commit": "a5e333c73532095c2444c15dffdbd8b2c8facb53",
+            "commit": "e071a0b4dcc573c1e513560c06a959e627a52469",
             "path": "bundle/skills-starter"
           }
         }
