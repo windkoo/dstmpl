@@ -5,8 +5,8 @@
     "zh": "ai-tpl — DeepSeek Harness 组件库"
   },
   "description": {
-    "en": "A public test index: first-party bundles plus one config-only MCP bundle served from this repository.",
-    "zh": "一个公开测试索引：第一方 bundle，外加一个托管在本仓库的纯配置 MCP bundle。"
+    "en": "Curated components for DeepSeek Harness: skill packs and MCP bundles, installed through Discover.",
+    "zh": "面向 DeepSeek Harness 的策展组件：技能包与 MCP bundle，经 Discover 安装。"
   },
   "metadata": {
     "categories": {
@@ -16,10 +16,16 @@
           "zh": "MCP 集成"
         }
       },
-      "experimental": {
+      "skills": {
         "title": {
-          "en": "Experimental",
-          "zh": "实验性"
+          "en": "Skill packs",
+          "zh": "技能包"
+        }
+      },
+      "other": {
+        "title": {
+          "en": "Other",
+          "zh": "其他"
         }
       }
     },
@@ -66,7 +72,7 @@
       "author": "DeepSeek",
       "homepage": "https://www.npmjs.com/package/@deepseek-ai/dsh-experimental-badge-skill-bundle",
       "metadata": {
-        "category": "experimental",
+        "category": "skills",
         "keywords": [
           "skill",
           "badge"
@@ -98,7 +104,7 @@
       "author": "DeepSeek",
       "homepage": "https://www.npmjs.com/package/@deepseek-ai/dsh-experimental-session-search",
       "metadata": {
-        "category": "experimental",
+        "category": "other",
         "keywords": [
           "session",
           "search",
@@ -149,15 +155,52 @@
       "versions": [
         {
           "version": "1.1.0",
-          "publishTimestamp": 1796015743,
+          "publishTimestamp": 1796021498,
           "source": {
             "type": "git",
             "url": "https://github.com/windkoo/dstmpl",
-            "commit": "6837251c660072a25df63aa8d773ce6303f8a7f0",
+            "commit": "a5e333c73532095c2444c15dffdbd8b2c8facb53",
             "path": "bundle/mcp-context7"
-          },
-          "engines": {
-            "dsh": ">=0.2.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@ai-tpl/skills-starter",
+      "title": {
+        "en": "Starter skills pack",
+        "zh": "入门技能包"
+      },
+      "description": {
+        "en": "Three starter skills — a read-only SQL guard, an API error contract, and a changelog writer — delivered as one bundle.",
+        "zh": "一次交付三个入门技能：只读 SQL 守卫、API 错误契约、变更日志撰写。"
+      },
+      "icon": "bundle/skills-starter/icon.svg",
+      "author": "ai-tpl",
+      "repository": {
+        "url": "https://github.com/windkoo/dstmpl",
+        "directory": "bundle/skills-starter"
+      },
+      "metadata": {
+        "category": "skills",
+        "keywords": [
+          "dsh",
+          "dsh-bundle",
+          "skills"
+        ],
+        "labels": [
+          "curated"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796021498,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/windkoo/dstmpl",
+            "commit": "a5e333c73532095c2444c15dffdbd8b2c8facb53",
+            "path": "bundle/skills-starter"
           }
         }
       ]
