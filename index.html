@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ai-tpl — DeepSeek Harness 组件货架</title>
+<meta name="description" content="面向 DeepSeek Harness 的策展组件：技能包、MCP bundle 与 Agent 预设，经 Discover 安装。">
+<style>
+:root{--bg:#fbfaf7;--ink:#191817;--muted:#6f6a63;--line:#e5e0d8;--card:#fff;--accent:#1f6b4a;--accent-soft:#e8f2ec;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.site{position:sticky;top:0;z-index:10;background:rgba(251,250,247,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.brand{font-weight:650;letter-spacing:-.01em}
+.brand span{color:var(--muted);font-weight:400}
+header.site nav{margin-left:auto;display:flex;gap:18px;font-size:14px;color:var(--muted)}
+header.site nav a:hover{color:var(--ink)}
+main{padding:40px 0 72px}
+h1{font-size:30px;line-height:1.25;letter-spacing:-.02em;margin:0 0 10px}
+.lede{color:var(--muted);margin:0 0 28px;max-width:62ch}
+.install{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 30px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.install p{margin:0;font-size:14px;color:var(--muted)}
+.install code{font-family:var(--mono);font-size:13px;background:var(--accent-soft);color:var(--accent);padding:4px 8px;border-radius:6px;word-break:break-all}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px;align-items:center}
+.search{flex:1 1 240px;min-width:200px}
+.search input{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);font:inherit;font-size:14px}
+.search input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s ease,transform .15s ease}
+.card:hover{border-color:#cfc7ba;transform:translateY(-1px)}
+.card-head{display:flex;gap:12px;align-items:center}
+.card-head img{width:34px;height:34px;flex:none}
+.card-head .fallback{width:34px;height:34px;border-radius:9px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:650}
+.card h2{font-size:16px;margin:0;line-height:1.35}
+.card .pkg{font-family:var(--mono);font-size:11.5px;color:var(--muted);word-break:break-all}
+.card p{margin:0;font-size:13.5px;color:var(--muted);flex:1}
+.badges{display:flex;flex-wrap:wrap;gap:6px;font-size:11.5px}
+.badge{background:#f3efe8;color:#5d574e;border-radius:6px;padding:2px 7px}
+.badge.good{background:var(--accent-soft);color:var(--accent)}
+.card-foot{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.back{font-size:14px;color:var(--muted);display:inline-block;margin-bottom:18px}
+.back:hover{color:var(--ink)}
+.title-row{display:flex;gap:16px;align-items:center;margin-bottom:8px}
+.title-row img{width:48px;height:48px}
+.title-row h1{margin:0}
+.sub{color:var(--muted);margin:0 0 26px}
+h3{font-size:15px;margin:34px 0 12px;letter-spacing:.01em}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.box + .box{margin-top:10px}
+pre{margin:0;font-family:var(--mono);font-size:12.5px;line-height:1.6;overflow:auto;color:#2c2a27}
+.copy{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:8px;padding:5px 10px;font:inherit;font-size:12.5px;cursor:pointer}
+.copy:hover{color:var(--ink);border-color:#cfc7ba}
+table.meta{width:100%;border-collapse:collapse;font-size:13.5px}
+table.meta th{text-align:left;color:var(--muted);font-weight:400;padding:7px 12px 7px 0;white-space:nowrap;vertical-align:top;width:120px}
+table.meta td{padding:7px 0;word-break:break-word}
+ul.rows{margin:0;padding-left:18px;font-size:13.5px;color:var(--muted)}
+ul.rows li{margin:3px 0}
+ul.rows code{font-family:var(--mono);font-size:12.5px;color:var(--ink)}
+details.file{border:1px solid var(--line);border-radius:10px;background:var(--card);margin-bottom:8px;overflow:hidden}
+details.file summary{padding:10px 14px;cursor:pointer;font-family:var(--mono);font-size:12.5px;display:flex;justify-content:space-between;gap:12px}
+details.file summary span{color:var(--muted);font-family:inherit}
+details.file pre{padding:0 14px 14px;border-top:1px solid var(--line);padding-top:12px}
+footer.site{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:13px}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.empty{color:var(--muted);font-size:14px;padding:30px 0;display:none}
+@media (max-width:600px){h1{font-size:24px}main{padding:26px 0 56px}.grid{grid-template-columns:1fr}}
+</style>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html">ai-tpl <span>· DeepSeek Harness</span></a>
+  <nav>
+    <a href="https://github.com/windkoo/dstmpl">GitHub</a>
+    <a href="index.json">index.json</a>
+  </nav>
+</div></header>
+<main><div class="wrap">
+<h1>DeepSeek Harness 组件货架</h1>
+<p class="lede">面向 DeepSeek Harness 的策展组件：技能包、MCP bundle 与 Agent 预设，经 Discover 安装。</p>
+<div class="install">
+  <p><strong>5 个组件。</strong>在 DSH 里打开 <strong>Plugins → Custom plugin indexes</strong>，添加下面的地址，然后在 <strong>Discover</strong> 里安装：</p>
+  <code>https://windkoo.github.io/dstmpl/index.json</code>
+  <button class="copy" data-copy="https://windkoo.github.io/dstmpl/index.json">复制</button>
+</div>
+<div class="tools">
+  <div class="search"><input id="q" type="search" placeholder="搜索组件、关键字、分类…" aria-label="搜索组件"></div>
+  <div class="chips"><button class="chip" data-filter="" aria-pressed="true">全部</button><button class="chip" data-filter="mcp" aria-pressed="false">MCP 集成</button><button class="chip" data-filter="skills" aria-pressed="false">技能包</button><button class="chip" data-filter="preset" aria-pressed="false">Agent 预设</button><button class="chip" data-filter="other" aria-pressed="false">其他</button></div>
+</div>
+<div class="grid" id="grid">
+<a class="card" href="p/ai-tpl-dsh-mcp-context7/index.html" data-search="context7 文档 mcp @ai-tpl/dsh-mcp-context7 接入 context7 mcp 服务，让 agent 查询最新的库文档。 mcp 集成 dsh dsh-bundle mcp context7" data-category="mcp">
+  <div class="card-head"><img src="bundle/mcp-context7/icon.svg" alt="" width="34" height="34"><div><h2>Context7 文档 MCP</h2><div class="pkg">@ai-tpl/dsh-mcp-context7</div></div></div>
+  <p>接入 Context7 MCP 服务，让 Agent 查询最新的库文档。</p>
+  <div class="badges"><span class="badge good">零代码</span><span class="badge">详情页</span><span class="badge">中英</span><span class="badge">MCP 集成</span></div>
+  <div class="card-foot"><span>v1.1.0</span><span>7 个文件</span></div>
+</a>
+<a class="card" href="p/ai-tpl-preset-reviewer/index.html" data-search="评审 agent 预设 @ai-tpl/preset-reviewer 只读评审预设：只读文件工具、检索、技能与待办清单。 agent 预设 dsh dsh-bundle preset" data-category="preset">
+  <div class="card-head"><img src="bundle/preset-reviewer/icon.svg" alt="" width="34" height="34"><div><h2>评审 Agent 预设</h2><div class="pkg">@ai-tpl/preset-reviewer</div></div></div>
+  <p>只读评审预设：只读文件工具、检索、技能与待办清单。</p>
+  <div class="badges"><span class="badge good">零代码</span><span class="badge">详情页</span><span class="badge">中英</span><span class="badge">Agent 预设</span></div>
+  <div class="card-foot"><span>v0.1.1</span><span>7 个文件</span></div>
+</a>
+<a class="card" href="p/ai-tpl-skills-starter/index.html" data-search="入门技能包 @ai-tpl/skills-starter 一次交付四个入门技能：只读 sql 守卫、api 错误契约、变更日志撰写、假设清单。 技能包 dsh dsh-bundle skills" data-category="skills">
+  <div class="card-head"><img src="bundle/skills-starter/icon.svg" alt="" width="34" height="34"><div><h2>入门技能包</h2><div class="pkg">@ai-tpl/skills-starter</div></div></div>
+  <p>一次交付四个入门技能：只读 SQL 守卫、API 错误契约、变更日志撰写、假设清单。</p>
+  <div class="badges"><span class="badge good">零代码</span><span class="badge">详情页</span><span class="badge">中英</span><span class="badge">技能包</span></div>
+  <div class="card-foot"><span>v0.1.1</span><span>11 个文件</span></div>
+</a>
+<a class="card" href="p/deepseek-ai-dsh-experimental-badge-skill-bundle/index.html" data-search="「powered by dsh」徽章技能 @deepseek-ai/dsh-experimental-badge-skill-bundle 让 agent 给文档和 pr 加上「powered by dsh」徽章。 技能包 skill badge" data-category="skills">
+  <div class="card-head"><span class="fallback">「</span><div><h2>「Powered by DSH」徽章技能</h2><div class="pkg">@deepseek-ai/dsh-experimental-badge-skill-bundle</div></div></div>
+  <p>让 Agent 给文档和 PR 加上「powered by dsh」徽章。</p>
+  <div class="badges"><span class="badge">第一方</span><span class="badge">技能包</span></div>
+  <div class="card-foot"><span>v0.2.2-rc.5</span><span>npm 包</span></div>
+</a>
+<a class="card" href="p/deepseek-ai-dsh-experimental-session-search/index.html" data-search="历史会话检索 @deepseek-ai/dsh-experimental-session-search 让 agent 检索并读取当前工作区的历史会话。 其他 session search sqlite" data-category="other">
+  <div class="card-head"><span class="fallback">历</span><div><h2>历史会话检索</h2><div class="pkg">@deepseek-ai/dsh-experimental-session-search</div></div></div>
+  <p>让 Agent 检索并读取当前工作区的历史会话。</p>
+  <div class="badges"><span class="badge">第一方</span><span class="badge">其他</span></div>
+  <div class="card-foot"><span>v0.2.2-rc.5</span><span>npm 包</span></div>
+</a>
+</div>
+<p class="empty" id="empty">没有匹配的组件。</p>
+<script>
+const cards = [...document.querySelectorAll('#grid .card')]
+const empty = document.getElementById('empty')
+const input = document.getElementById('q')
+let category = ''
+const apply = () => {
+  const query = input.value.trim().toLowerCase()
+  let shown = 0
+  for (const card of cards) {
+    const ok = (!category || card.dataset.category === category) && (!query || card.dataset.search.includes(query))
+    card.style.display = ok ? '' : 'none'
+    if (ok) shown += 1
+  }
+  empty.style.display = shown === 0 ? 'block' : 'none'
+}
+input.addEventListener('input', apply)
+for (const chip of document.querySelectorAll('.chip')) {
+  chip.addEventListener('click', () => {
+    category = chip.dataset.filter
+    for (const other of document.querySelectorAll('.chip')) other.setAttribute('aria-pressed', String(other === chip))
+    apply()
+  })
+}
+</script>
+</div></main>
+<footer class="site"><div class="wrap">
+  <span>索引地址 <code>https://windkoo.github.io/dstmpl/index.json</code></span>
+  <span>内容许可见各组件目录 · 生成于 2026-11-30</span>
+</div></footer>
+<script>
+document.addEventListener('click', async event => {
+  const button = event.target.closest('[data-copy]')
+  if (!button) return
+  try {
+    await navigator.clipboard.writeText(button.dataset.copy)
+    const label = button.textContent
+    button.textContent = '已复制'
+    setTimeout(() => { button.textContent = label }, 1400)
+  } catch {}
+})
+</script>
+</html>

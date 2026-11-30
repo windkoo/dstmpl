@@ -5,8 +5,8 @@
     "zh": "ai-tpl — DeepSeek Harness 组件库"
   },
   "description": {
-    "en": "Curated components for DeepSeek Harness: skill packs and MCP bundles, installed through Discover.",
-    "zh": "面向 DeepSeek Harness 的策展组件：技能包与 MCP bundle，经 Discover 安装。"
+    "en": "Curated components for DeepSeek Harness: skill packs, MCP bundles and agent presets, installed through Discover.",
+    "zh": "面向 DeepSeek Harness 的策展组件：技能包、MCP bundle 与 Agent 预设，经 Discover 安装。"
   },
   "metadata": {
     "categories": {
@@ -65,71 +65,6 @@
     }
   },
   "plugins": [
-    {
-      "name": "@deepseek-ai/dsh-experimental-badge-skill-bundle",
-      "title": {
-        "en": "Powered-by-DSH badge skill",
-        "zh": "「Powered by DSH」徽章技能"
-      },
-      "description": {
-        "en": "Lets agents add a “powered by dsh” badge to documents and pull requests.",
-        "zh": "让 Agent 给文档和 PR 加上「powered by dsh」徽章。"
-      },
-      "author": "DeepSeek",
-      "homepage": "https://www.npmjs.com/package/@deepseek-ai/dsh-experimental-badge-skill-bundle",
-      "metadata": {
-        "category": "skills",
-        "keywords": [
-          "skill",
-          "badge"
-        ],
-        "labels": [
-          "first-party"
-        ]
-      },
-      "versions": [
-        {
-          "version": "0.2.2-rc.5",
-          "publishTimestamp": 1795007012,
-          "source": {
-            "type": "npm"
-          }
-        }
-      ]
-    },
-    {
-      "name": "@deepseek-ai/dsh-experimental-session-search",
-      "title": {
-        "en": "Session search",
-        "zh": "历史会话检索"
-      },
-      "description": {
-        "en": "Gives agents tools to search and read earlier sessions from the current workspace.",
-        "zh": "让 Agent 检索并读取当前工作区的历史会话。"
-      },
-      "author": "DeepSeek",
-      "homepage": "https://www.npmjs.com/package/@deepseek-ai/dsh-experimental-session-search",
-      "metadata": {
-        "category": "other",
-        "keywords": [
-          "session",
-          "search",
-          "sqlite"
-        ],
-        "labels": [
-          "first-party"
-        ]
-      },
-      "versions": [
-        {
-          "version": "0.2.2-rc.5",
-          "publishTimestamp": 1795007120,
-          "source": {
-            "type": "npm"
-          }
-        }
-      ]
-    },
     {
       "name": "@ai-tpl/dsh-mcp-context7",
       "title": {
@@ -247,6 +182,71 @@
             "url": "https://github.com/windkoo/dstmpl",
             "commit": "e071a0b4dcc573c1e513560c06a959e627a52469",
             "path": "bundle/skills-starter"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-badge-skill-bundle",
+      "title": {
+        "en": "Powered-by-DSH badge skill",
+        "zh": "「Powered by DSH」徽章技能"
+      },
+      "description": {
+        "en": "Lets agents add a “powered by dsh” badge to documents and pull requests.",
+        "zh": "让 Agent 给文档和 PR 加上「powered by dsh」徽章。"
+      },
+      "author": "DeepSeek",
+      "homepage": "https://www.npmjs.com/package/@deepseek-ai/dsh-experimental-badge-skill-bundle",
+      "metadata": {
+        "category": "skills",
+        "keywords": [
+          "skill",
+          "badge"
+        ],
+        "labels": [
+          "first-party"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.2.2-rc.5",
+          "publishTimestamp": 1795007012,
+          "source": {
+            "type": "npm"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-session-search",
+      "title": {
+        "en": "Session search",
+        "zh": "历史会话检索"
+      },
+      "description": {
+        "en": "Gives agents tools to search and read earlier sessions from the current workspace.",
+        "zh": "让 Agent 检索并读取当前工作区的历史会话。"
+      },
+      "author": "DeepSeek",
+      "homepage": "https://www.npmjs.com/package/@deepseek-ai/dsh-experimental-session-search",
+      "metadata": {
+        "category": "other",
+        "keywords": [
+          "session",
+          "search",
+          "sqlite"
+        ],
+        "labels": [
+          "first-party"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.2.2-rc.5",
+          "publishTimestamp": 1795007120,
+          "source": {
+            "type": "npm"
           }
         }
       ]
