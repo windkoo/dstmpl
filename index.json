@@ -155,7 +155,7 @@
       "versions": [
         {
           "version": "1.1.0",
-          "publishTimestamp": 1796031192,
+          "publishTimestamp": 1796012558,
           "source": {
             "type": "git",
             "url": "https://github.com/windkoo/dstmpl",
@@ -195,7 +195,7 @@
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1796031192,
+          "publishTimestamp": 1796021441,
           "source": {
             "type": "git",
             "url": "https://github.com/windkoo/dstmpl",
