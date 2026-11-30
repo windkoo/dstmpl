@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Starter skills pack",
+    "description": "Three starter skills — a read-only SQL guard, an API error contract, and a changelog writer — delivered as one bundle.",
+    "detail": "docs/DETAIL.md"
+  }
+}

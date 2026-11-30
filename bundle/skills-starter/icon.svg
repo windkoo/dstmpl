@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Skills pack">
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#eef7f1"/>
+  <path d="M20 24h24M20 32h24M20 40h14" stroke="#1f8a54" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="46" cy="42" r="8" fill="none" stroke="#1f8a54" stroke-width="3"/>
+  <path d="m42 42 3 3 5-6" fill="none" stroke="#1f8a54" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,32 @@
+{
+  "name": "@ai-tpl/skills-starter",
+  "version": "0.1.0",
+  "description": "Three starter skills delivered as one DSH bundle: a read-only SQL guard, an API error contract, and a changelog writer.",
+  "type": "module",
+  "main": "./index.js",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "skills",
+    "locale",
+    "docs",
+    "icon.svg"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-bundle",
+    "skills"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

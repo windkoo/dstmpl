@@ -1,0 +1,5 @@
+# One row: this package itself. Its entry point mounts a second filesystem skill
+# provider whose only root is the skills/ directory shipped beside it.
+- insert:
+    - id: ai-tpl-skills
+      name: '@ai-tpl/skills-starter'
