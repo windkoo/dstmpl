@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Context7 文档 MCP",
+    "description": "接入 Context7 MCP 服务，让 Agent 查询最新的库文档。",
+    "detail": "docs/DETAIL.md"
+  }
+}

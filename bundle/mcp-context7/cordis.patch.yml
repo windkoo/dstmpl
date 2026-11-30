@@ -1,0 +1,14 @@
+# Context7 文档 MCP — 一个“纯配置”组件的完整形态。
+#
+# 这个文件就是组件本身：一行 insert，挂上 DSH 自带的 dsh-mcp-client。
+# 没有 JS 入口、没有依赖、没有安装脚本，所以装机时不会执行任何第三方代码，
+# 也不需要 pnpm 的 build-script 审批。
+- insert:
+    - id: mcp-context7
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: context7
+        transport: stdio
+        command: npx
+        args: ['-y', '@upstash/context7-mcp']
+        failOnStartupError: false

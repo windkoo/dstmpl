@@ -1,0 +1,122 @@
+{
+  "format": 1,
+  "title": {
+    "en": "ai-tpl — DeepSeek Harness components",
+    "zh": "ai-tpl — DeepSeek Harness 组件库"
+  },
+  "description": {
+    "en": "A public test index: first-party bundles plus one config-only MCP bundle served from this repository.",
+    "zh": "一个公开测试索引：第一方 bundle，外加一个托管在本仓库的纯配置 MCP bundle。"
+  },
+  "metadata": {
+    "categories": {
+      "mcp": {
+        "title": {
+          "en": "MCP integrations",
+          "zh": "MCP 集成"
+        }
+      },
+      "experimental": {
+        "title": {
+          "en": "Experimental",
+          "zh": "实验性"
+        }
+      }
+    },
+    "labels": {
+      "first-party": {
+        "title": {
+          "en": "First-party",
+          "zh": "官方"
+        }
+      },
+      "curated": {
+        "title": {
+          "en": "Curated",
+          "zh": "策展"
+        }
+      }
+    },
+    "sortKeys": {
+      "github_stars": {
+        "title": {
+          "en": "GitHub stars"
+        },
+        "order": "desc"
+      },
+      "npm_weekly_downloads": {
+        "title": {
+          "en": "npm downloads / week"
+        },
+        "order": "desc"
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "@deepseek-ai/dsh-experimental-badge-skill-bundle",
+      "title": {
+        "en": "Powered-by-DSH badge skill",
+        "zh": "「Powered by DSH」徽章技能"
+      },
+      "description": {
+        "en": "Lets agents add a “powered by dsh” badge to documents and pull requests.",
+        "zh": "让 Agent 给文档和 PR 加上「powered by dsh」徽章。"
+      },
+      "author": "DeepSeek",
+      "homepage": "https://www.npmjs.com/package/@deepseek-ai/dsh-experimental-badge-skill-bundle",
+      "metadata": {
+        "category": "experimental",
+        "keywords": [
+          "skill",
+          "badge"
+        ],
+        "labels": [
+          "first-party"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.2.2-rc.5",
+          "publishTimestamp": 1795007012,
+          "source": {
+            "type": "npm"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-session-search",
+      "title": {
+        "en": "Session search",
+        "zh": "历史会话检索"
+      },
+      "description": {
+        "en": "Gives agents tools to search and read earlier sessions from the current workspace.",
+        "zh": "让 Agent 检索并读取当前工作区的历史会话。"
+      },
+      "author": "DeepSeek",
+      "homepage": "https://www.npmjs.com/package/@deepseek-ai/dsh-experimental-session-search",
+      "metadata": {
+        "category": "experimental",
+        "keywords": [
+          "session",
+          "search",
+          "sqlite"
+        ],
+        "labels": [
+          "first-party"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.2.2-rc.5",
+          "publishTimestamp": 1795007120,
+          "source": {
+            "type": "npm"
+          }
+        }
+      ]
+    }
+  ]
+}

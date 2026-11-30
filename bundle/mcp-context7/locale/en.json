@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Context7 documentation MCP",
+    "description": "Connects the Context7 MCP server so the agent can look up up-to-date library documentation.",
+    "detail": "docs/DETAIL.md"
+  }
+}

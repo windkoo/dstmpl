@@ -1,0 +1,19 @@
+{
+  "name": "@ai-tpl/dsh-mcp-context7",
+  "version": "1.1.0",
+  "description": "Connects the Context7 MCP server so the agent can look up up-to-date library documentation.",
+  "type": "module",
+  "icon": "./icon.svg",
+  "exports": {
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["cordis.patch.yml", "locale/*.json", "docs", "icon.svg"],
+  "keywords": ["dsh", "dsh-bundle", "mcp", "context7"],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
