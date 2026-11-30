@@ -155,11 +155,11 @@
       "versions": [
         {
           "version": "1.1.0",
-          "publishTimestamp": 1796031170,
+          "publishTimestamp": 1796031192,
           "source": {
             "type": "git",
             "url": "https://github.com/windkoo/dstmpl",
-            "commit": "1ba5542cf32ec7ce89ff8dda3308b697c67644b9",
+            "commit": "6837251c660072a25df63aa8d773ce6303f8a7f0",
             "path": "bundle/mcp-context7"
           }
         }
@@ -195,11 +195,11 @@
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1796031170,
+          "publishTimestamp": 1796031192,
           "source": {
             "type": "git",
             "url": "https://github.com/windkoo/dstmpl",
-            "commit": "1ba5542cf32ec7ce89ff8dda3308b697c67644b9",
+            "commit": "a5e333c73532095c2444c15dffdbd8b2c8facb53",
             "path": "bundle/skills-starter"
           }
         }
