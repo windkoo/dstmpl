@@ -1,0 +1,19 @@
+{
+  "name": "@ai-tpl/preset-reviewer",
+  "version": "0.1.0",
+  "description": "A review-only agent preset: read-only file tools, search, skills and a to-do list, with a persona that reports findings instead of editing.",
+  "type": "module",
+  "icon": "./icon.svg",
+  "exports": {
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["cordis.patch.yml", "locale", "docs", "icon.svg"],
+  "keywords": ["dsh", "dsh-bundle", "preset"],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

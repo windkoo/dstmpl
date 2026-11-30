@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "入门技能包",
-    "description": "一次交付三个入门技能：只读 SQL 守卫、API 错误契约、变更日志撰写。",
+    "description": "一次交付四个入门技能：只读 SQL 守卫、API 错误契约、变更日志撰写、假设清单。",
     "detail": "docs/DETAIL.md"
   }
 }

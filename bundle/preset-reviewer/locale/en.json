@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Reviewer preset",
+    "description": "A review-only agent preset: read-only file tools, search, skills and a to-do list.",
+    "detail": "docs/DETAIL.md"
+  }
+}

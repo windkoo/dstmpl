@@ -1,5 +1,17 @@
-# One row: this package itself. Its entry point mounts a second filesystem skill
-# provider whose only root is the skills/ directory shipped beside it.
+# One row: a second filesystem skill provider, isolated to this package's skills/.
+#
+# A bundle's own location is not a literal it can write down, so the root is
+# resolved at activation: createRequire(baseUrl) resolves this package by name
+# from wherever the patch is loaded, and dirname() of its manifest is the package
+# directory. `providerName` keeps it distinct from the built-in `filesystem`
+# provider, and `includeDefaultRoots: false` stops it re-scanning project and
+# user roots.
 - insert:
     - id: ai-tpl-skills
-      name: '@ai-tpl/skills-starter'
+      name: '@deepseek-ai/dsh-skill-filesystem'
+      config:
+        providerName: ai-tpl
+        includeDefaultRoots: false
+        watch: false
+        customSkillDirs:
+          - !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@ai-tpl/skills-starter/package.json')), 'skills')

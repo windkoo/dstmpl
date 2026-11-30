@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Review preset">
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#f3f0fb"/>
+  <circle cx="28" cy="28" r="12" fill="none" stroke="#5b46c4" stroke-width="4"/>
+  <path d="m37 37 10 10" stroke="#5b46c4" stroke-width="4" stroke-linecap="round"/>
+  <path d="m23 28 4 4 7-8" fill="none" stroke="#5b46c4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
